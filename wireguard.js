@@ -1,12 +1,12 @@
 import { runHostCommand } from './_host.js';
 
-function assertSafeIp(ip, label) {
+export function assertSafeIp(ip, label) {
   if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(String(ip || ''))) {
     throw new Error(`Invalid ${label}`);
   }
 }
 
-function assertSafePublicKey(key) {
+export function assertSafePublicKey(key) {
   if (!/^[A-Za-z0-9+/]{43}=$/.test(String(key || ''))) {
     throw new Error('Invalid WireGuard public key');
   }
@@ -125,19 +125,17 @@ export async function autoProvisionVPN(peer, { pool, isIpTaken, saveCallback }) 
     clientPrivateKey: privateKey,
     clientTunnelIp: internalIp,
     serverPublicKey,
-    serverEndpoint: process.env.WG_ENDPOINT || 'wg1.getprivateip.com:51820',
+    serverEndpoint: process.env.WG_ENDPOINT || 'vpn.example.com:51820',
   });
 
-  const { encrypt } = await import('./crypto.js');
   const updated = {
     ...peer,
     dedicatedIpAddress: publicIp,
     wgPeerAddress: internalIp,
     wgPeerPublicKey: publicKey,
-    wgPeerPrivateKeyEncrypted: encrypt(privateKey),
-    configFileContent: encrypt(configText),
+    wgPeerPrivateKey: privateKey,
+    configFileContent: configText,
     primaryIpv4Status: 'assigned',
-    primaryIpv4ProvisioningMode: 'automatic',
     primaryIpv4AssignedAt: new Date(),
   };
 
