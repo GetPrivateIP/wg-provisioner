@@ -1,0 +1,20 @@
+{
+  "name": "wg-provisioner",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Production-grade WireGuard VPN provisioning — atomic IP allocation, peer lifecycle, iptables SNAT, and bandwidth throttling",
+  "main": "wireguard.js",
+  "exports": {
+    ".": "./wireguard.js",
+    "./bandwidth": "./bandwidth.js"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["wireguard", "vpn", "provisioning", "networking", "linux"],
+  "author": "GetPrivateIP",
+  "license": "MIT"
+}
