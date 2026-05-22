@@ -8,8 +8,10 @@ import path from 'path';
 const execAsync = promisify(exec);
 
 let _sshKeyPath = null;
+let _cleanupRegistered = false;
 
 async function getSshKeyPath() {
+  if (!process.env.HOST_SSH_KEY) throw new Error('HOST_SSH_KEY is not set');
   if (_sshKeyPath) {
     try {
       await fs.access(_sshKeyPath);
@@ -33,9 +35,12 @@ async function getSshKeyPath() {
     _sshKeyPath = null;
     try { rmSync(tmpDir, { recursive: true, force: true }); } catch {}
   };
-  process.once('exit', cleanup);
-  process.once('SIGTERM', cleanup);
-  process.once('SIGINT', cleanup);
+  if (!_cleanupRegistered) {
+    process.once('exit', cleanup);
+    process.once('SIGTERM', cleanup);
+    process.once('SIGINT', cleanup);
+    _cleanupRegistered = true;
+  }
 
   return keyPath;
 }
