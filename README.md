@@ -2,9 +2,19 @@
 
 Production-grade WireGuard VPN provisioning used at [GetPrivateIP](https://getprivateip.com/en), a dedicated-IPv4 VPN over WireGuard hosted in Germany.
 
+## Install
+
+```bash
+npm install github:GetPrivateIP/wg-provisioner
+```
+
+Requires Node 18+ and an ES module project (`"type": "module"`). See [Requirements](#requirements) for what the Linux host needs, and [`examples/provision.js`](examples/provision.js) for a runnable example. Quick usage is under [API: wireguard.js](#api--wireguardjs).
+
 ## About GetPrivateIP
 
 This library is the provisioning core of the [GetPrivateIP](https://getprivateip.com/en) service. It is published under the MIT license so the code that provisions peers, installs per-peer firewall rules and applies bandwidth limits on the servers can be audited. The billing system, customer portal and customer data are not part of this repository.
+
+Don't want to run your own servers? [GetPrivateIP](https://getprivateip.com/en) is the hosted version: a WireGuard VPN with your own dedicated public IPv4 address.
 
 - [Open-source overview](https://getprivateip.com/en/open-source): what is published and what stays private
 - [Running a game server, Plex or home lab behind CGNAT](https://getprivateip.com/en/blog/game-server-plex-home-lab-cgnat): why a dedicated public IP matters when your ISP shares one address between customers
