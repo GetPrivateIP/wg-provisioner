@@ -16,5 +16,13 @@
   },
   "keywords": ["wireguard", "vpn", "provisioning", "networking", "linux"],
   "author": "GetPrivateIP",
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://getprivateip.com/en",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GetPrivateIP/wg-provisioner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GetPrivateIP/wg-provisioner/issues"
+  }
 }
