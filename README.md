@@ -1,6 +1,13 @@
 # wg-provisioner
 
-Production-grade WireGuard VPN provisioning used at [GetPrivateIP](https://getprivateip.com).
+Production-grade WireGuard VPN provisioning used at [GetPrivateIP](https://getprivateip.com/en), a dedicated-IPv4 VPN over WireGuard hosted in Germany.
+
+## About GetPrivateIP
+
+This library is the provisioning core of the [GetPrivateIP](https://getprivateip.com/en) service. It is published under the MIT license so the code that provisions peers, installs per-peer firewall rules and applies bandwidth limits on the servers can be audited. The billing system, customer portal and customer data are not part of this repository.
+
+- [Open-source overview](https://getprivateip.com/en/open-source): what is published and what stays private
+- [Running a game server, Plex or home lab behind CGNAT](https://getprivateip.com/en/blog/game-server-plex-home-lab-cgnat): why a dedicated public IP matters when your ISP shares one address between customers
 
 ## What it does
 
